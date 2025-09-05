@@ -1,0 +1,29 @@
+{
+  "send": [
+    { "type": "header", "values": ["0xAA", "0xBB"] },
+    { "type": "data", "name": "电压", "bytes": 2, "default_value": ["0x00", "0x00"] },
+    { "type": "data", "name": "电流", "bytes": 1, "default_value": ["0x00"] },
+    { "type": "data", "name": "温度", "bytes": 2, "default_value": ["0x00", "0x00"] },
+    { "type": "tail", "values": ["0xCC"] }
+  ],
+  "receive": [
+    { "type": "header", "values": ["0xAA", "0xBB"] },
+    { "type": "data", "name": "电压", "bytes": 2, "a": 0.1, "b": 0.0, "endian": "big" },
+    { "type": "data", "name": "电流", "bytes": 1, "a": 1.0, "b": 0.0, "endian": "little" },
+    { "type": "data", "name": "温度", "bytes": 2, "a": 0.01, "b": -40.0, "endian": "big" },
+    { "type": "tail", "values": ["0xCC"] }
+  ],
+  "plot_fields": ["电压", "电流", "温度"],
+  "serial_config": {
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "stop_bits": 1,
+    "parity": "none",
+    "flow_control": "none"
+  },
+  "plot_config": {
+    "max_points": 1000,
+    "update_interval_ms": 100,
+    "auto_scale": true
+  }
+}
